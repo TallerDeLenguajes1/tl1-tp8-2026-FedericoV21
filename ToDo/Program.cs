@@ -72,3 +72,70 @@ void MostrarTodasLasTareas()
 	if (tareasRealizadas.Any()) MostrarTareas(tareasRealizadas);
 	else Console.WriteLine("(ninguna)");
 }
+
+while (true)
+{
+	Console.WriteLine();
+	Console.WriteLine("--- Menú Principal ---");
+	Console.WriteLine("1) Crear N tareas aleatorias");
+	Console.WriteLine("2) Mover tarea pendiente a realizada");
+	Console.WriteLine("3) Buscar tareas pendientes por descripción");
+	Console.WriteLine("4) Mostrar listado de todas las tareas");
+	Console.WriteLine("5) Listar sólo pendientes");
+	Console.WriteLine("6) Listar sólo realizadas");
+	Console.WriteLine("0) Salir");
+	Console.Write("Seleccione una opción: ");
+
+	var opcion = Console.ReadLine();
+	Console.WriteLine();
+
+	switch (opcion)
+	{
+		case "1":
+			Console.Write($"Ingrese la cantidad de tareas a generar (por defecto {cantidadTareas}): ");
+			var inputN = Console.ReadLine();
+			if (!int.TryParse(inputN, out int n) || n <= 0) n = cantidadTareas;
+			GenerarTareasAleatorias(n);
+			break;
+
+		case "2":
+			Console.Write("Ingrese el ID de la tarea a marcar como realizada: ");
+			var idStr = Console.ReadLine();
+			if (int.TryParse(idStr, out int id)) MoverTareaARealizada(id);
+			else Console.WriteLine("ID inválido.");
+			break;
+
+		case "3":
+			Console.Write("Ingrese texto a buscar en la descripción: ");
+			var termino = Console.ReadLine() ?? string.Empty;
+			BuscarTareasPendientesPorDescripcion(termino);
+			break;
+
+		case "4":
+			MostrarTodasLasTareas();
+			break;
+
+		case "5":
+			Console.WriteLine("--- Tareas Pendientes ---");
+			if (tareasPendientes.Any()) MostrarTareas(tareasPendientes);
+			else Console.WriteLine("(ninguna)");
+			break;
+
+		case "6":
+			Console.WriteLine("--- Tareas Realizadas ---");
+			if (tareasRealizadas.Any()) MostrarTareas(tareasRealizadas);
+			else Console.WriteLine("(ninguna)");
+			break;
+
+		case "0":
+			return;
+
+		default:
+			Console.WriteLine("Opción no válida. Intente de nuevo.");
+			break;
+	}
+}
+
+
+
+
