@@ -35,6 +35,5 @@ namespace Administracion
             }
         }
 
-        public override string ToString() => $"Tarea {TareaID}: {Descripcion} ({Duracion} min)";
     }
 }

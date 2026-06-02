@@ -47,3 +47,28 @@ void MostrarTareas(List<Tarea> lista)
 		Console.WriteLine(t.ToString());
 	}
 }
+
+void BuscarTareasPendientesPorDescripcion(string termino)
+{
+	var encontrados = tareasPendientes.Where(t => t.Descripcion.Contains(termino, StringComparison.OrdinalIgnoreCase)).ToList();
+	if (!encontrados.Any())
+	{
+		Console.WriteLine("No se encontraron tareas pendientes con esa descripción.");
+		return;
+	}
+
+	Console.WriteLine("Tareas pendientes encontradas:");
+	MostrarTareas(encontrados);
+}
+
+
+void MostrarTodasLasTareas()
+{
+	Console.WriteLine("\n--- Tareas Pendientes ---");
+	if (tareasPendientes.Any()) MostrarTareas(tareasPendientes);
+	else Console.WriteLine("(ninguna)");
+
+	Console.WriteLine("\n--- Tareas Realizadas ---");
+	if (tareasRealizadas.Any()) MostrarTareas(tareasRealizadas);
+	else Console.WriteLine("(ninguna)");
+}
