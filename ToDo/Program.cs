@@ -25,5 +25,25 @@ void GenerarTareasAleatorias(int n)
 }
 
 
+void MoverTareaARealizada(int id)
+{
+	var tarea = tareasPendientes.FirstOrDefault(t => t.TareaID == id);
+	if (tarea == null)
+	{
+		Console.WriteLine($"No se encontró la tarea pendiente con ID {id}.");
+		return;
+	}
+
+	tareasPendientes.Remove(tarea);
+	tareasRealizadas.Add(tarea);
+	Console.WriteLine($"Tarea {id} marcada como realizada.");
+}
 
 
+void MostrarTareas(List<Tarea> lista)
+{
+	foreach (var t in lista)
+	{
+		Console.WriteLine(t.ToString());
+	}
+}
